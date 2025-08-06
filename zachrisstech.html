@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zachriss Technical Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --text-color: #333;
+            --hover-color: #2980b9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: #f9f9f9;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--hover-color);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: var(--hover-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 120px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .logo-text span {
+            color: var(--secondary-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+            font-size: 20px;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-color);
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .language-switcher {
+            display: flex;
+            gap: 5px;
+            margin-left: 15px;
+        }
+        
+        .language-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+            font-weight: 500;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        .language-btn.active {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+        
+        .language-btn:hover {
+            color: var(--hover-color);
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .service-card:hover .service-icon {
+            color: white;
+        }
+        
+        .service-card:hover h3 {
+            color: white;
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--light-color);
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-rating {
+            color: #f1c40f;
+            margin-right: 15px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            color: #555;
+        }
+        
+        /* Rating Form */
+        .rating-form {
+            max-width: 600px;
+            margin: 50px auto 0;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        .rating-stars {
+            display: flex;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .rating-stars input {
+            display: none;
+        }
+        
+        .rating-stars label {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .rating-stars input:checked ~ label {
+            color: #ddd;
+        }
+        
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label,
+        .rating-stars input:checked + label,
+        .rating-stars input:checked ~ label {
+            color: #f1c40f;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--secondary-color);
+        }
+        
+        .footer-column p {
+            margin-bottom: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .header-container {
+                padding: 15px;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background: white;
+                transition: all 0.3s ease;
+                z-index: 999;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+            }
+            
+            nav ul li {
+                margin: 15px 0;
+            }
+            
+            .language-switcher {
+                margin-left: 0;
+                justify-content: center;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="logo.png" alt="Zachriss Logo">
+                <div class="logo-text">Zachriss<span>Technical</span></div>
+            </div>
+            <nav id="nav">
+                <ul>
+                    <li><a href="#home" data-i18n="nav.home">Home</a></li>
+                    <li><a href="#services" data-i18n="nav.services">Services</a></li>
+                    <li><a href="#about" data-i18n="nav.about">About</a></li>
+                    <li><a href="#testimonials" data-i18n="nav.testimonials">Testimonials</a></li>
+                    <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+                    <li>
+                        <div class="language-switcher">
+                            <button class="language-btn active" data-lang="en">ENGLISH</button>
+                            <button class="language-btn" data-lang="sw">SWAHILI</button>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-i18n="hero.title">Professional Technical Solutions</h1>
+                <p data-i18n="hero.subtitle">Providing high-quality services in graphic design, electronics, installations, and more. Your one-stop solution for all technical needs.</p>
+                <a href="#services" class="btn" data-i18n="hero.button">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title" data-i18n="services.title">Our Services</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3 data-i18n="services.graphic_design.title">Graphic Design</h3>
+                    <p data-i18n="services.graphic_design.description">Professional logo creation, branding materials, certificate of appreciation and visual content tailored to your business needs.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3 data-i18n="services.satellite.title">Satellite Dish & Antenna Configuration</h3>
+                    <p data-i18n="services.satellite.description">Expert installation and alignment of satellite dishes and antennas for optimal signal reception like Azam tv , startimes, Dstv.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-i18n="services.phone_flashing.title">Phone Flashing</h3>
+                    <p data-i18n="services.phone_flashing.description">Professional phone firmware updates, customization, and software repairs for all major brands and loan phones.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 data-i18n="services.website.title">Website Building</h3>
+                    <p data-i18n="services.website.description">Custom website development from simple landing pages to complex web applications.</p>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 data-i18n="services.electrical.title">Electrical Installation</h3>
+                    <p data-i18n="services.electrical.description">Safe and reliable electrical wiring, single phase and 3phase fixture installation, and electrical system maintenance.</p>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-window-maximize"></i>
+                    </div>
+                    <h3 data-i18n="services.windows.title">Window Installations</h3>
+                    <p data-i18n="services.windows.description">Professional measurement and installation of windows for homes and businesses like window 7, 8, 11 and 10.</p>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-print"></i>
+                    </div>
+                    <h3 data-i18n="services.stationery.title">Stationery Works</h3>
+                    <p data-i18n="services.stationery.description">Custom business cards, letterheads, and professional stationery design and printing.</p>
+                </div>
+                
+                <!-- Service 8 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 data-i18n="services.maintenance.title">Maintenance Services</h3>
+                    <p data-i18n="services.maintenance.description">Comprehensive maintenance solutions for homes, offices, and technical equipment.</p>
+                </div>
+                
+                <!-- Service 9 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-phone-volume"></i>
+                    </div>
+                    <h3 data-i18n="services.tracking.title">Phone Tracking (SMS/Call Monitoring)</h3>
+                    <p data-i18n="services.tracking.description">Advanced solutions for call and message monitoring with proper authorization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title" data-i18n="about.title">About Me</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; margin-bottom: 20px;" data-i18n="about.paragraph1">
+                    With over 5 years of experience in various technical fields, I provide comprehensive solutions tailored to your specific needs. My diverse skill set allows me to offer a wide range of services from creative design to technical installations.
+                </p>
+                <p style="font-size: 1.1rem;" data-i18n="about.paragraph2">
+                    I take pride in delivering high-quality work with attention to detail and excellent customer service. Every project is approached with professionalism and a commitment to exceeding client expectations.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2 class="section-title" data-i18n="testimonials.title">Client Testimonials</h2>
+            
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-author">Amoss Christopher</div>
+                    </div>
+                    <div class="testimonial-text" data-i18n="testimonials.testimonial1">
+                        "The website Zachriss built for my business exceeded all expectations. Professional, responsive, and delivered ahead of schedule. Highly recommended!"
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="testimonial-author">Ezekiel Mazoya</div>
+                    </div>
+                    <div class="testimonial-text" data-i18n="testimonials.testimonial2">
+                        "Fixed my satellite dish issue in no time when others couldn't. Knowledgeable and fair pricing. Will definitely use again for any technical needs."
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="testimonial-author">Meshack Sugilo</div>
+                    </div>
+                    <div class="testimonial-text" data-i18n="testimonials.testimonial3">
+                        "The graphic design work was exceptional. Captured exactly what I wanted for my brand identity. Very creative and patient with revisions."
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rating Form -->
+            <div class="rating-form">
+                <h3 style="text-align: center; margin-bottom: 20px;" data-i18n="testimonials.feedback_title">Leave Your Feedback</h3>
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label for="name" data-i18n="testimonials.form.name">Your Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" data-i18n="testimonials.form.email">Email (optional)</label>
+                        <input type="email" id="email">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label data-i18n="testimonials.form.rating">Your Rating</label>
+                        <div class="rating-stars">
+                            <input type="radio" id="star5" name="rating" value="5">
+                            <label for="star5"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star4" name="rating" value="4">
+                            <label for="star4"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star3" name="rating" value="3">
+                            <label for="star3"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star2" name="rating" value="2">
+                            <label for="star2"><i class="fas fa-star"></i></label>
+                            <input type="radio" id="star1" name="rating" value="1">
+                            <label for="star1"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="comment" data-i18n="testimonials.form.comment">Your Feedback</label>
+                        <textarea id="comment" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%;" data-i18n="testimonials.form.submit">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contact.title">Get In Touch</h2>
+            <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                <p style="font-size: 1.1rem; margin-bottom: 30px;" data-i18n="contact.description">
+                    Ready to discuss your project or have questions about my services? Contact me today for a consultation.
+                </p>
+                <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-phone" style="font-size: 1.5rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                        <p>+255 754 237 948</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-envelope" style="font-size: 1.5rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                        <p>zachariachristophersugilo@gmail.com</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-map-marker-alt" style="font-size: 1.5rem; color: var(--secondary-color); margin-bottom: 10px;"></i>
+                        <p data-i18n="contact.address">1288 Kishapu  Lagana street, Shinyanga</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Zachriss Technical</h3>
+                    <p data-i18n="footer.description">Providing comprehensive technical solutions with professionalism and expertise since 2025</p>
+                    <div class="social-links">
+                        <a href="https://wa.me/+255754237948"><i class="fab fa-whatsApp"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.links_title">Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#home" style="color: white;" data-i18n="nav.home">Home</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#services" style="color: white;" data-i18n="nav.services">Services</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#about" style="color: white;" data-i18n="nav.about">About</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#testimonials" style="color: white;" data-i18n="nav.testimonials">Testimonials</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#contact" style="color: white;" data-i18n="nav.contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3 data-i18n="footer.services_title">Services</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: white;" data-i18n="services.graphic_design.title">Graphic Design</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: white;" data-i18n="services.satellite.title">Electronics</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: white;" data-i18n="services.windows.title">Installations</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: white;" data-i18n="services.maintenance.title">Maintenance</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: white;" data-i18n="services.website.title">Web Development</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p data-i18n="footer.copyright">&copy; 2025 Zachriss Technical Solutions. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                "nav.home": "Home",
+                "nav.services": "Services",
+                "nav.about": "About",
+                "nav.testimonials": "Testimonials",
+                "nav.contact": "Contact",
+                "hero.title": "Professional Technical Solutions",
+                "hero.subtitle": "Providing high-quality services in graphic design, electronics, installations, and more. Your one-stop solution for all technical needs.",
+                "hero.button": "Explore Services",
+                "services.title": "Our Services",
+                "services.graphic_design.title": "Graphic Design",
+                "services.graphic_design.description": "Professional logo creation, branding materials, and visual content tailored to your business needs.",
+                "services.satellite.title": "Satellite Dish & Antenna Configuration",
+                "services.satellite.description": "Expert installation and alignment of satellite dishes and antennas for optimal signal reception.",
+                "services.phone_flashing.title": "Phone Flashing",
+                "services.phone_flashing.description": "Professional phone firmware updates, customization, and software repairs for all major brands.",
+                "services.website.title": "Website Building",
+                "services.website.description": "Custom website development from simple landing pages to complex web applications.",
+                "services.electrical.title": "Electrical Installation",
+                "services.electrical.description": "Safe and reliable electrical wiring, fixture installation, and electrical system maintenance.",
+                "services.windows.title": "Window Installations",
+                "services.windows.description": "Professional measurement and installation of windows for homes and businesses.",
+                "services.stationery.title": "Stationery Works",
+                "services.stationery.description": "Custom business cards, letterheads, and professional stationery design and printing.",
+                "services.maintenance.title": "Maintenance Services",
+                "services.maintenance.description": "Comprehensive maintenance solutions for homes, offices, and technical equipment.",
+                "services.tracking.title": "Phone Tracking (SMS/Call Monitoring)",
+                "services.tracking.description": "Advanced solutions for call and message monitoring with proper authorization.",
+                "about.title": "About Me",
+                "about.paragraph1": "With over 10 years of experience in various technical fields, I provide comprehensive solutions tailored to your specific needs. My diverse skill set allows me to offer a wide range of services from creative design to technical installations.",
+                "about.paragraph2": "I take pride in delivering high-quality work with attention to detail and excellent customer service. Every project is approached with professionalism and a commitment to exceeding client expectations.",
+                "testimonials.title": "Client Testimonials",
+                "testimonials.testimonial1": "\"The website Zachriss built for my business exceeded all expectations. Professional, responsive, and delivered ahead of schedule. Highly recommended!\"",
+                "testimonials.testimonial2": "\"Fixed my satellite dish issue in no time when others couldn't. Knowledgeable and fair pricing. Will definitely use again for any technical needs.\"",
+                "testimonials.testimonial3": "\"The graphic design work was exceptional. Captured exactly what I wanted for my brand identity. Very creative and patient with revisions.\"",
+                "testimonials.feedback_title": "Leave Your Feedback",
+                "testimonials.form.name": "Your Name",
+                "testimonials.form.email": "Email (optional)",
+                "testimonials.form.rating": "Your Rating",
+                "testimonials.form.comment": "Your Feedback",
+                "testimonials.form.submit": "Submit Feedback",
+                "contact.title": "Get In Touch",
+                "contact.description": "Ready to discuss your project or have questions about my services? Contact me today for a consultation.",
+                "contact.address": "123 Tech Street, Dar es Salaam",
+                "footer.description": "Providing comprehensive technical solutions with professionalism and expertise since 2010.",
+                "footer.links_title": "Quick Links",
+                "footer.services_title": "Services",
+                "footer.copyright": "© 2023 Zachriss Technical Solutions. All Rights Reserved."
+            },
+            sw: {
+                "nav.home": "Nyumbani",
+                "nav.services": "Huduma",
+                "nav.about": "Kuhusu",
+                "nav.testimonials": "Maoni",
+                "nav.contact": "Mawasiliano",
+                "hero.title": "Solutions za Ufundi na Teknolojia",
+                "hero.subtitle": "Kutoa huduma za hali ya juu katika ubunifu wa michoro, vifaa vya umeme, usanikishaji, na mengineyo. Suluhisho moja kwa mahitaji yako yote ya kiufundi.",
+                "hero.button": "Angalia Huduma",
+                "services.title": "Huduma Zetu",
+                "services.graphic_design.title": "Ubunifu wa Michoro",
+                "services.graphic_design.description": "Uundaji wa logo, nyenzo za chapa, na maudhui ya kuona yanayolingana na mahitaji ya biashara yako.",
+                "services.satellite.title": "Usanikishaji wa Dish na Antena",
+                "services.satellite.description": "Usanikishaji na uunganishaji wa dish za satelaiti na antena kwa ajili ya kupokea ishara bora.",
+                "services.phone_flashing.title": "Kusakinisha Simu",
+                "services.phone_flashing.description": "Sasisho za programu za simu, urekebishaji, na matengenezo kwa aina zote za simu.",
+                "services.website.title": "Kujenga Tovuti",
+                "services.website.description": "Maendeleo ya tovuti maalum kutoka kwa kurasa rahisi hadi programu tata za wavuti.",
+                "services.electrical.title": "Usanikishaji wa Umeme",
+                "services.electrical.description": "Uunganishaji salama wa waya za umeme, usanikishaji wa vifaa, na utunzaji wa mifumo ya umeme.",
+                "services.windows.title": "Usanikishaji wa Madirisha",
+                "services.windows.description": "Upimaji na usanikishaji wa madirisha kwa nyumba na biashara.",
+                "services.stationery.title": "Kazi za Karatasi",
+                "services.stationery.description": "Kadi za biashara maalum, karatasi za barua, na uundaji wa karatasi za kibiashara.",
+                "services.maintenance.title": "Huduma za Matengenezo",
+                "services.maintenance.description": "Suluhisho kamili za matengenezo kwa nyumba, ofisi, na vifaa vya kiufundi.",
+                "services.tracking.title": "Kufuatilia Simu (SMS/Mikongo)",
+                "services.tracking.description": "Suluhisho za hali ya juu za kufuatilia simu na ujumbe kwa idhini sahihi.",
+                "about.title": "Kuhusu Mimi",
+                "about.paragraph1": "Kwa uzoefu wa zaidi ya miaka 10 katika nyanja mbalimbali za kiufundi, ninatoa suluhisho kamili zinazolingana na mahitaji yako maalum. Ujuzi wangu unaweza kutoa anuwai ya huduma kutoka kwa ubunifu hadi usanikishaji wa kiufundi.",
+                "about.paragraph2": "Ninajivunia kutoa kazi ya hali ya juu kwa makini na huduma bora kwa wateja. Kila mradi unafanyiwa kwa ufundi na kujitolea kuzidi matarajio ya mteja.",
+                "testimonials.title": "Maoni ya Wateja",
+                "testimonials.testimonial1": "\"Tovuti ambayo Zachriss aliijenga kwa biashara yangu ilizidi matarajio yote. Kifundi, mwitikio, na kukamilika kabla ya muda. Inapendekezwa kwa ujumla!\"",
+                "testimonials.testimonial2": "\"Alirekebisha tatizo la dish yangu ya satelaiti kwa haraka wakati wengine wakishindwa. Mwenye ujuzi na bei nzuri. Hakika nitatumia tena kwa mahitaji yoyote ya kiufundi.\"",
+                "testimonials.testimonial3": "\"Kazi ya ubunifu wa michoro ilikuwa bora. Ilikamata hasa kile nilichotaka kwa utambulisho wa chapa yangu. Ubunifu mkubwa na uvumilivu na marekebisho.\"",
+                "testimonials.feedback_title": "Toa Maoni Yako",
+                "testimonials.form.name": "Jina Lako",
+                "testimonials.form.email": "Barua Pepe (si lazima)",
+                "testimonials.form.rating": "Ukadiriaji Wako",
+                "testimonials.form.comment": "Maoni Yako",
+                "testimonials.form.submit": "Tuma Maoni",
+                "contact.title": "Wasiliana Nasi",
+                "contact.description": "Tayari kujadili mradi wako au una maswali kuhusu huduma zangu? Wasiliana nami leo kwa mashauriano.",
+                "contact.address": "123 Mtaa wa Teknolojia, Dar es Salaam",
+                "footer.description": "Kutoa suluhisho za kiufundi kwa ufundi na ujuzi tangu 2010.",
+                "footer.links_title": "Viungo vya Haraka",
+                "footer.services_title": "Huduma",
+                "footer.copyright": "© 2023 Zachriss Technical Solutions. Haki zote zimehifadhiwa."
+            }
+        };
+
+        // Set default language
+        let currentLang = 'en';
+
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update active language button
+            document.querySelectorAll('.language-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+            
+            // Store language preference
+            localStorage.setItem('preferredLang', lang);
+        }
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.innerHTML = nav.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Form Submission (without backend)
+        const feedbackForm = document.getElementById('feedbackForm');
+        
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const rating = document.querySelector('input[name="rating"]:checked')?.value || 'Not specified';
+            const comment = document.getElementById('comment').value;
+            
+            // Show appropriate message based on language
+            if (currentLang === 'en') {
+                alert(`Thank you for your feedback, ${name}! Your ${rating}-star rating and comments have been received. (Note: This is a demo - no data is actually saved)`);
+            } else {
+                alert(`Asante kwa maoni yako, ${name}! Ukadiriaji wako wa nyota ${rating} na maoni yako yamepokelewa. (Kumbuka: Hii ni onyesho - hakuna data iliyohifadhiwa)`);
+            }
+            
+            feedbackForm.reset();
+        });
+        
+        // Sticky Header on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.classList.toggle('sticky', window.scrollY > 0);
+        });
+
+        // Language switcher event listeners
+        document.querySelectorAll('.language-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                changeLanguage(btn.dataset.lang);
+            });
+        });
+
+        // Check for saved language preference
+        const savedLang = localStorage.getItem('preferredLang');
+        if (savedLang) {
+            changeLanguage(savedLang);
+        }
+    </script>
+</body>
+</html>
